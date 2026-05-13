@@ -19,7 +19,7 @@ interface FilterSidebarProps {
   onClearAll: () => void;
 }
 
-const categories: Category[] = ["Lips", "Eyes", "Face", "Skincare", "Brushes", "Sets"];
+const categories: Category[] = ["Lips", "Eyes", "Face", "Skincare", "Brushes", "Sets", "Gifts"];
 const skinTones: SkinTone[] = ["Fair", "Light", "Medium", "Tan", "Deep", "Rich"];
 const skinToneColors: Record<SkinTone, string> = {
   Fair: "#F5E6D3",

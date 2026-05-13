@@ -7,6 +7,69 @@ import ProductCard from "@/components/shop/ProductCard";
 const featuredProducts = products.filter((p) => p.isFeatured).slice(0, 4);
 const bestsellers = products.filter((p) => p.isBestseller).slice(0, 4);
 
+const categoryPages = [
+  {
+    name: "Lips",
+    slug: "lips",
+    description: "Boldly define your pout with our luxurious lip collection — from velvety mattes to glossy nudes.",
+    image: "https://images.unsplash.com/photo-1599733589046-833a5af82c5c?w=800&q=80",
+    icon: "💄",
+    subcategories: ["Lipstick", "Lip Gloss", "Lip Liner", "Lip Balm", "Lip Plumper"],
+    color: "from-rose-50 to-pink-100",
+    accent: "rose",
+  },
+  {
+    name: "Eyes",
+    slug: "eyes",
+    description: "Make your eyes the star of every look with palettes, liners, and mascaras that last all day.",
+    image: "https://images.unsplash.com/photo-1512207736890-6ffed8a84e8d?w=800&q=80",
+    icon: "👁️",
+    subcategories: ["Eyeshadow", "Eyeliner", "Mascara", "Brow Products", "Eye Primer"],
+    color: "from-purple-50 to-pink-100",
+    accent: "purple",
+  },
+  {
+    name: "Face",
+    slug: "face",
+    description: "Achieve a flawless, radiant complexion with our foundation, blush, bronzer, and more.",
+    image: "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=800&q=80",
+    icon: "✨",
+    subcategories: ["Foundation", "Concealer", "Blush", "Bronzer", "Setting Powder", "Primer"],
+    color: "from-amber-50 to-pink-100",
+    accent: "amber",
+  },
+  {
+    name: "Skincare",
+    slug: "skincare",
+    description: "Nourish and protect your skin with our science-backed, cruelty-free skincare essentials.",
+    image: "https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=800&q=80",
+    icon: "🌿",
+    subcategories: ["Serums", "Moisturizers", "Cleansers", "Toners", "SPF", "Masks"],
+    color: "from-green-50 to-pink-100",
+    accent: "green",
+  },
+  {
+    name: "Brushes",
+    slug: "brushes",
+    description: "Professional-grade brushes and tools designed to help you blend, buff, and define with ease.",
+    image: "https://images.unsplash.com/photo-1583241800698-e8ab01830a22?w=800&q=80",
+    icon: "🖌️",
+    subcategories: ["Face Brushes", "Eye Brushes", "Lip Brushes", "Brush Sets", "Sponges & Applicators"],
+    color: "from-sky-50 to-pink-100",
+    accent: "sky",
+  },
+  {
+    name: "Sets & Gifts",
+    slug: "sets-gifts",
+    description: "Give the gift of beauty with our curated sets — perfect for birthdays, holidays, or treating yourself.",
+    image: "https://images.unsplash.com/photo-1512909006721-3d6018887383?w=800&q=80",
+    icon: "🎁",
+    subcategories: ["Gift Sets", "Lip Sets", "Eye Sets", "Skincare Sets", "Full Face Kits"],
+    color: "from-pink-50 to-rose-100",
+    accent: "pink",
+  },
+];
+
 export default function HomePage() {
   return (
     <div className="min-h-screen">
@@ -134,6 +197,71 @@ export default function HomePage() {
                   <p className="text-xs text-gray-400">{cat.count} products</p>
                 </div>
               </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Category Pages Section */}
+      <section className="py-20 bg-pink-50/60">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-14">
+            <p className="text-pink-600 font-medium text-sm uppercase tracking-wider mb-2">Explore More</p>
+            <h2 className="section-title mb-3">Our Collections</h2>
+            <p className="text-gray-500 max-w-lg mx-auto">
+              Dive deep into each category — discover bestsellers, new arrivals, and editor&apos;s picks.
+            </p>
+          </div>
+
+          <div className="space-y-6">
+            {categoryPages.map((cat, idx) => (
+              <div
+                key={cat.slug}
+                className={`group relative rounded-3xl overflow-hidden bg-gradient-to-r ${cat.color} border border-pink-100 shadow-sm hover:shadow-xl transition-all duration-500`}
+              >
+                <div className={`grid md:grid-cols-2 gap-0 ${idx % 2 === 1 ? "md:[&>*:first-child]:order-2" : ""}`}>
+                  {/* Image */}
+                  <div className="relative h-56 md:h-72 overflow-hidden">
+                    <img
+                      src={cat.image}
+                      alt={cat.name}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-r from-transparent to-white/20" />
+                    <div className="absolute top-4 left-4 bg-white/90 backdrop-blur-sm rounded-2xl px-3 py-1.5 flex items-center gap-2 shadow-sm">
+                      <span className="text-xl">{cat.icon}</span>
+                      <span className="font-semibold text-gray-800 text-sm">{cat.name}</span>
+                    </div>
+                  </div>
+
+                  {/* Content */}
+                  <div className="flex flex-col justify-center px-8 py-8 md:py-12">
+                    <h3 className="font-serif text-3xl md:text-4xl font-bold text-gray-900 mb-3">
+                      {cat.name}
+                    </h3>
+                    <p className="text-gray-600 leading-relaxed mb-6 max-w-sm">
+                      {cat.description}
+                    </p>
+                    <div className="flex flex-wrap gap-2 mb-8">
+                      {cat.subcategories.map((sub) => (
+                        <Link
+                          key={sub}
+                          href={`/shop?category=${cat.slug}&sub=${encodeURIComponent(sub)}`}
+                          className="text-xs font-medium bg-white/70 hover:bg-white border border-pink-100 hover:border-pink-300 text-gray-700 hover:text-pink-700 px-3 py-1.5 rounded-full transition-all duration-200 shadow-sm"
+                        >
+                          {sub}
+                        </Link>
+                      ))}
+                    </div>
+                    <Link
+                      href={`/shop?category=${cat.slug}`}
+                      className="inline-flex items-center gap-2 bg-pink-700 hover:bg-pink-800 text-white font-semibold px-6 py-3 rounded-full w-fit transition-colors shadow-md shadow-pink-200"
+                    >
+                      Shop {cat.name} <ArrowRight className="w-4 h-4" />
+                    </Link>
+                  </div>
+                </div>
+              </div>
             ))}
           </div>
         </div>
